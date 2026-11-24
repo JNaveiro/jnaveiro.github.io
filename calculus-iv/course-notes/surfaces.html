@@ -72,7 +72,7 @@
                         letting $r=u$ and $\theta=v$, we
                         obtain the parametric equations
                         \[
-                            x=u\cos v, \qquad y=u\sin v,\qquad z=u,\qquad r>0, \, 0\leq\theta\leq 2\pi.
+                            x=u\cos v, \qquad y=u\sin v,\qquad z=u,\qquad u\geq 0, \, 0\leq v\leq 2\pi.
                         \]
                     </p>
                 </details>
@@ -82,8 +82,8 @@
                 <div class="generic-box">
                     <b>Planes in $\RR^3$.</b>
                     Consider a plane $S$ in $\RR^3$.
-                    If $p\in S$ is a given point in the plane, and $\bf{a}\,\bf{b}$ are two
-                    nonparallel directions that are contained to $S$, then any other point in the plane
+                    If $p\in S$ is a given point in the plane, and $\bf{a},\,\bf{b}$ are two
+                    nonparallel directions that are contained in $S$, then any other point in the plane
                     $S$ will be of the form $p+u\,\bf{a}+v\,\bf{b}$, where $u$ and $v$ are scalars.
                     Thus, a parametrization of the plane $S$ is
                     \[
@@ -98,7 +98,7 @@
                         Suppose $S$ is a cylinder about the $z$-axis and of radius $R$.
                         The equation of such a cylinder is
                         \[
-                            y^2+z^2=R^2.
+                            x^2+y^2=R^2.
                         \]
                         In cylindrical coordinates $(r,\theta,z)$, this equation becomes
                         \[
@@ -107,7 +107,7 @@
                         so $r=R$ is constant and we can set $\theta=u$, $z=v$ to obtain
                         the following parametrization of the cylinder:
                         \[
-                            \bf{r}(u,v)=(R\cos u,R\sin u,v), \qquad 0\leq u\leq 2\pi,\, v\in\RR.
+                            \bf{r}(u,v)=\langle R\cos u,R\sin u,v\rangle, \qquad 0\leq u\leq 2\pi,\, v\in\RR.
                         \]
                     <div class="image-container">
                         <img src="Pictures/cylinder-parametrization.png" alt="A cylinder" style="width: 20%;">
@@ -127,7 +127,7 @@
                     By letting $\theta$ and $\phi$ vary and changing to Cartesian coordinates,
                     we see that a parametrization of the sphere is
                     \[
-                        \bf{r}(\phi,\theta)=(R\sin \phi\cos \theta,R\sin \phi\sin \theta,R\cos \phi), \qquad 0\leq \phi\leq\pi,\,
+                        \bf{r}(\phi,\theta)=\langle R\sin \phi\cos \theta,R\sin \phi\sin \theta,R\cos \phi\rangle, \qquad 0\leq \phi\leq\pi,\,
                         0\leq \theta\leq 2\pi.
                     \]
                     <div class="image-container">
@@ -167,6 +167,347 @@
                         <img src="Pictures/parametrization-2.png" alt="A surface in space" style="width: 100%;">
                     </div>
                 </div>
+                <p>
+                    For example, here are some grid curves of the cylinder and the sphere
+                    with the parametrizations that we described earlier.
+                </p>
+                <div style="display: flex; flex-direction: row; justify-content: space-around; margin-top: 2%; align-items: center;">
+                    <div style="width: 30%; display: flex; justify-content: center;">
+                        <img src="Pictures/cylinder-grid.png" alt="A cylinder with its grid lines" style="width: 100%;">
+                    </div>
+                    <div style="width: 30%; display: flex; justify-content: center;">
+                        <img src="Pictures/sphere-grid.png" alt="A sphere with its grid lines" style="width: 100%;">
+                    </div>
+                </div>
+            </section>
+            <section id="revolution">
+                <h2>Surfaces of Revolution</h2>
+                <p>
+                    Suppose that $f\colon [a,b]\to \RR$ is a differentiable function that
+                    only takes positive values.
+                    Then we can consider the <b>surface of revolution</b> $S$ obtained
+                    by rotating the curve $C$ with equation $y=f(x)$ around the
+                    $x$-axis.
+                    A parametrization for $S$ is
+                    \[
+                        \bf{r}(x,\theta)
+                        =
+                        \langle x,f(x)\cos\theta,f(x)\sin\theta\rangle,
+                        \qquad
+                        a\leq x\leq b,\;0\leq \theta\leq 2\pi.
+                    \]
+                </p>
+                <div style="display: flex; flex-direction: row; justify-content: space-around; margin-top: 2%;">
+                    <div style="width: 30%; display: flex; justify-content: center;">
+                        <img src="Pictures/function-rev.png" alt="A function of one variable" style="width: 100%;">
+                    </div>
+                    <div style="width: 30%; display: flex; justify-content: center;">
+                        <img src="Pictures/surface-rev.png" alt="A surface of revolution" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="example-box" style="margin-top: 5%;">
+                    Give a parametrization of the paraboloid $S$ of equation
+                    \[
+                        x=y^2+z^2
+                    \]
+                    as a surface of revolution.
+                    <div class="image-container">
+                        <img src="Pictures/paraboloid-rev.png" alt="A paraboloid" style="width: 30%;">
+                    </div>
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        We can recover $S$ as the surface of revolution obtained
+                        by rotating the curve $y=\sqrt{x}$ (where $x\geq 0$)
+                        about the $x$-axis.
+                        Thus, a parametrization of $S$ may be given by
+                        \[
+                        \bf{r}(x,\theta)
+                        =
+                        \big\langle x,\sqrt{x}\cos\theta,\sqrt{x}\sin\theta\big\rangle,
+                        \qquad
+                        x\geq 0,\; 0\leq\theta\leq 2\pi.
+                        \]
+                    </p>
+                </details>
+            </section>
+            <section id="tangent-plane">
+                <h2>The Tangent Plane of a Surface</h2>
+                <p>
+                    We now aim to derive a method to compute the tangent plane
+                    of a surface at a point.
+                </p>
+                <p>
+                    Let $S$ be a parametric surface that is described by the
+                    parametrization $\bf{r}\colon D\to \RR^3$.
+                    For each $(u,v)\in D$, we write
+                    \[
+                    \bf{r}(u,v)
+                    =
+                    \langle
+                    x(u,v),y(u,v),z(u,v)
+                    \rangle.
+                    \]
+                    Take a point $p\in S$, so we can write $p=\bf{r}(u_0,v_0)$
+                    for some $(u_0,v_0)\in D$.
+                </p>
+                <div class="columns">
+                    <div style="width: 60%;">
+                        <p>
+                            Consider the grid curve $C_1$ that contains $p$ and corresponds
+                            to letting $u$ vary while we keep $v=v_0$ constant.
+                            This curve is described by the vector function
+                            $\bf{r}(u,v_0)$ of $u$, and its tangent vector at $p$ is
+                            \[
+                            \bf{r}_u
+                            =
+                            \frac{d}{du}\bigg\vert_{u=u_0}\bf{r}(u,v_0)
+                            =
+                            \langle
+                            x_u(u_0,v_0),y_u(u_0,v_0),z_u(u_0,v_0)
+                            \rangle.
+                            \]
+                        </p>
+                        <p>
+                            Similarly, if we let $u=u_0$ be constant and vary $v$, we obtain
+                            another grid curve $C_2$ whose tangent vector at $p$ is
+                            \[
+                            \bf{r}_v
+                            =
+                            \langle
+                            x_v(u_0,v_0),y_v(u_0,v_0),z_v(u_0,v_0)
+                            \rangle.
+                            \]
+                        </p>
+                    </div>
+                    <div class="image-container" style="width: 30%;">
+                        <img src="Pictures/tangent-vectors.png" alt="Tangent vectors to a surface">
+                    </div>
+                </div>
+                <p>
+                    We say that $S$ is <b>smooth</b> if the vectors $\bf{r}_u$ and $\bf{r}_v$
+                    are always nonzero and nonparallel.
+                    This is equivalent to requiring that $\bf{r}_u\times\bf{r}_v$ is never
+                    the zero vector.
+                    In this case, we can define its tangent plane as follows:
+                </p>
+                <div class="definition-box">
+                    Let $S$ be a smooth parametric surface defined by the parametrization
+                    $\bf{r}\colon D\to\RR^3$.
+                    If $p=\bf{r}(u_0,v_0)$ is a point in $S$, we define the
+                    <b>tangent plane</b> of $S$ at $p$ as the only plane
+                    that contains both $p$ and the vectors $\bf{r}_u$ and $\bf{r}_v$.<br>
+                    In other words, the tangent plane of $S$ at $p$ is the only plane
+                    that contains $p$ and is perpendicular to $\bf{r}_u\times\bf{r}_v$.
+                </div>
+                <div class="example-box">
+                    Find the tangent plane of the paraboloid $S$ parametrized by
+                    \[
+                    \bf{r}(r,\theta)
+                    =
+                    \langle r\cos\theta,r\sin\theta,r^2\rangle,
+                    \qquad
+                    r\geq 0,\; 0\leq \theta \leq 2\pi,
+                    \]
+                    at the point $p=(1,0,1)$.
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        Note that, with our parametrization, we have $p=\bf{r}(1,0)$.
+                        Thus, in order to know the tangent plane of $S$ at $p$, we need
+                        to compute $\bf{r}_r(1,0)$ and $\bf{r}_{\theta}(1,0)$.
+                    </p>
+                    <p>
+                        We start with $\bf{r}_r(1,0)$.
+                        Differentiating with respect to $r$, we have
+                        \[
+                        \bf{r}_r = \langle \cos\theta,\sin\theta,2r\rangle.
+                        \]
+                        Thus, when $(r,\theta)=(1,0)$ we get
+                        \[
+                        \bf{r}_r(1,0)=\langle 1,0,2\rangle.
+                        \]
+                    </p>
+                    <p>
+                        We find $\bf{r}_{\theta}$ similarly.
+                        Observe that
+                        \[
+                        \bf{r}_{\theta}=\langle -r\sin\theta,r\cos\theta,0\rangle,
+                        \]
+                        so at $p$ we obtain
+                        \[
+                        \bf{r}_{\theta}(1,0)=\langle 0,1,0\rangle.
+                        \]
+                    </p>
+                    <div class="columns">
+                    <div style="width: 60%;">
+                    <p>
+                        Therefore, the tangent plane of $S$ at $p$ is the only plane
+                        that contains the point $p=(1,0,1)$ and is perpendicular to
+                        \[
+                        \bf{r}_r(1,0)\times\bf{r}_{\theta}(1,0)
+                        =
+                        \langle 1,0,2\rangle \times\langle 0,1,0\rangle
+                        =
+                        \langle -2,0,1\rangle.
+                        \]
+                        An equation for this plane is
+                        \[
+                            -2(x-1)+0(y-0)+1(z-1)=0,
+                        \]
+                        which, after simplifying, becomes
+                        \[
+                            2x-z=1.
+                        \]
+                    </p>
+                    </div>
+                    <div class="image-container" style="width: 30%;">
+                        <img src="Pictures/paraboloid-tangent.png" alt="A paraboloid with a tangent plane">
+                    </div>
+                    </div>
+                </details>
+            </section>
+            <section id="area">
+                <h2>The Area of a Surface</h2>
+                <p>
+                    Let $S$ be a parametric surface in $\RR^3$.
+                    We can actually use a double integral to find the area of $S$
+                    using the following formula:
+                </p>
+                <div class="generic-box">
+                    <b>Formula for the area of a surface.</b>
+                    Let $S$ be a parametric surface described by the parametrization
+                    $\bf{r}\colon D\to \RR^3$.
+                    If $\bf{r}$ covers $S$ exactly once as $(u,v)$ varies through $D$,
+                    then the <b>area</b> of $S$ is
+                    \[
+                    A(S)=\iint_D\lvert\bf{r}_u\times\bf{r}_v\rvert\,dA.
+                    \]
+                </div>
+                <div class="example-box">
+                    Find the area of the sphere $S$ of radius $R$ centered at the origin.
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        As we saw before, a parametrization for the sphere of radius $R$
+                        (centered at the origin) is
+                        \[
+                        \bf{r}(\phi,\theta)
+                        =
+                        \langle
+                        R\sin\phi\cos\theta,
+                        R\sin\phi\sin\theta,
+                        R\cos\phi
+                        \rangle,
+                        \qquad
+                        0\leq\phi\leq\pi,\;0\leq\theta\leq 2\pi.
+                        \]
+                    </p>
+                    <p>
+                        For this parametrization, we have
+                        \[
+                            \bf{r}_{\phi}
+                            =
+                            \langle
+                            R\cos\phi\cos\theta,R\cos\phi\sin\theta,-R\sin\phi
+                            \rangle,
+                            \qquad
+                            \bf{r}_{\theta}
+                            =
+                            \langle
+                            -R\sin\phi\sin\theta,R\sin\phi\cos\theta,0
+                            \rangle.
+                        \]
+                    </p>
+                    <p>
+                        Therefore,
+                        \[
+                        \bf{r}_{\phi}\times\bf{r}_{\theta}
+                        =
+                        \langle
+                        R^2\sin^2\phi\cos\theta,R^2\sin^2\phi\sin\theta,R^2\sin\phi\cos\phi
+                        \rangle,
+                        \]
+                        whose length is
+                        \[
+                        \lvert\bf{r}_{\phi}\times\bf{r}_{\theta}\rvert
+                        =
+                        R^2\sin\phi.
+                        \]
+                    </p>
+                    <p>
+                        Therefore, the area of the sphere is
+                        \[
+                            A(S)
+                            =
+                            \iint_{[0,\pi]\times[0,2\pi]}\lvert\bf{r}_{\phi}\times
+                            \bf{r}_{\theta}\rvert\,dA
+                            =
+                            \int_0^{\pi}\int_0^{2\pi}R^2\sin\phi\,d\theta\,d\phi
+                            =
+                            4\pi R^2.
+                        \]
+                    </p>
+                </details>
+                <div class="example-box">
+                    Find the area of the part of the cone $z=\sqrt{x^2+y^2}$ that
+                    lies below the plane $z=1$.
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        Let $S$ be the part of the cone that lies below $z=1$.
+                        Then, a parametrization for $S$ is
+                        \[
+                        \bf{r}(u,v)
+                        =
+                        \langle
+                        u\cos v,u\sin v,u
+                        \rangle,
+                        \qquad
+                        0\leq u\leq 1,\;0\leq v\leq 2\pi.
+                        \]
+                    </p>
+                    <p>
+                        In this case, the partial derivatives of $\bf{r}$ are
+                        \[
+                        \bf{r}_u=
+                        \langle
+                        \cos v,\sin v,1\rangle,
+                        \qquad
+                        \bf{r}_v
+                        =
+                        \langle
+                        -u\sin v,u\cos v,0\rangle.
+                        \]
+                    </p>
+                    <p>
+                        Therefore,
+                        \[
+                        \bf{r}_u\times\bf{r}_v=\langle -u\cos v,-u\sin v,u\rangle,
+                        \]
+                        whose length is
+                        \[
+                        \lvert\bf{r}_u\times\bf{r}_v\rvert
+                        =
+                        \sqrt{2}u.
+                        \]
+                    </p>
+                    <p>
+                        Consequently, the area of $S$ is
+                        \[
+                            A(S)
+                            =
+                            \iint_{[0,1]\times [0,2\pi]}\lvert\bf{r}_u\times\bf{r}_v\rvert\,dA
+                            =
+                            \int_0^{2\pi}\int_0^1\sqrt{2}u\,du\,dv
+                            =\sqrt{2}\pi.
+                        \]
+                    </p>
+                </details>
             </section>
         </main>
     </body>
