@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Surface Integrals</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta author="Juan Manuel Lorenzo Naveiro" />
+        <meta name="description" content="" />
+        <link rel="icon" href="favicon.png">
+        <link rel="stylesheet" href="html5-reset.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="calculus.css">
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </head>
+
+    <body>
+        <main>
+            <h1 style="text-align: center;">Surface Integrals</h1>
+            <p>
+                The purpose of this section is to discuss how to integrate scalar and
+                vector fields along surfaces.
+                In order to integrate vector fields, we will also need to define a notion
+                of <em>orientation</em> for surfaces.
+            </p>
+            <section id="scalar-fields">
+                <h2>Surface Integrals of Scalar Fields</h2>
+                <p>
+                    Let $S$ be a smooth parametric surface that is covered by the parametrization
+                    $\bf{r}\colon D\to \RR^3$, where $D$ is a subset of $\RR^2$.
+                    The fact that $S$ is smooth means that $\bf{r}_u\times\bf{r}_v$ is never zero.
+                    Recall that the area of $S$ could be computed as
+                    \[
+                        A(S)=\iint_D\lvert\bf{r}_u\times\bf{r}_v\rvert\,dA.
+                    \]
+                    this says, in particular, that the number $\lvert\bf{r}_u(u,v)\times\bf{r}_v(u,v)\rvert$
+                    represents the area of an infinitesimal portion of $S$ that contains $\bf{r}(u,v)$.
+                    Motivated by this, we define the surface integral of a function $f$ on $S$
+                    as follows:
+                </p>
+                <div class="definition-box">
+                    Let $S$ be a smooth parametric surface parametrized by the function $\bf{r}\colon D\to\RR^3$.
+                    If $f(x,y,z)$ is a continuous scalar field defined on $S$, then we define the
+                    <b>surface integral</b> of $f$ on $S$ as the number
+                    \[
+                        \iint_Sf(x,y,z)\,dS
+                        =
+                        \iint_Df(\bf{r}(u,v))\lvert\bf{r}_u(u,v)\times\bf{r}_v(u,v)\rvert\,dA.
+                    \]
+                </div>
+                <p>
+                    In particular, the area of $S$ is
+                    \[
+                        A(S)=\iint_S1\,dS.
+                    \]
+                </p>
+                <div class="example-box">
+                    Find the integral
+                    \[
+                    \iint_Sz\,dS,
+                    \]
+                    where $S$ is the upper half of the sphere of radius $2$ centered at the origin.
+                    <div style="display: flex; justify-content: center; width: 100%;">
+                        <div class="image-container" style="width: 30%; padding-top: 2%;">
+                            <img src="Pictures/half-sphere.png" alt="The upper half of a sphere">
+                        </div>
+                    </div>
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        We first need to parametrize $S$.
+                        A parametrization is given by
+                        \[
+                        \bf{r}(\theta,\phi)
+                        =
+                        \langle
+                        2\sin\phi\sin\theta,2\sin\phi\cos\theta,2\cos\phi
+                        \rangle,\qquad
+                        0\leq\theta\leq 2\pi,\;
+                        0\leq\phi\leq\frac{\pi}{2}.
+                        \]
+                        Note that
+                        \[
+                        \bf{r}_\theta
+                        =
+                        \langle
+                        -2\sin\phi\sin\theta,2\sin\phi\cos\theta,0
+                        \rangle,\qquad
+                        \bf{r}_\phi
+                        =
+                        \langle
+                        2\cos\phi\cos\theta,2\cos\phi\sin\theta,-\sin\phi
+                        \rangle,
+                        \]
+                        so their cross product is
+                        \[
+                        \bf{r}_\theta\times\bf{r}_\phi
+                        =
+                        \big\langle
+                        -4\sin^2\phi\cos\theta,-4\sin^2\phi\sin\theta,-4\sin\phi\cos\phi
+                        \big\rangle.
+                        \]
+                        We thus obtain
+                        $
+                        \lvert\bf{r}_\theta\times\bf{r}_\phi\rvert
+                        =
+                        4\sin\phi
+                        $.
+                    </p>
+                    <p>
+                        Therefore, the desired surface integral is
+                        \[
+                            \begin{aligned}
+                                \iint_Sz\,dS
+                                ={}&
+                                \iint_D(4\cos\phi)(4\sin\phi)\,dA
+                                =
+                                16\iint_D\sin\phi\cos\phi\,dA
+                                =
+                                16
+                                \int_0^{2\pi}\int_0^{\frac{\pi}{2}}\sin\phi\cos\phi\,d\phi\,d\theta
+                                \\
+                                ={}&
+                                16\pi\big[\sin^2\phi\big]_{\phi=0}^{\phi=\frac{\pi}{4}}
+                                =8\pi.
+                            \end{aligned}
+                        \]
+                    </p>
+                </details>
+                <div class="example-box">
+                    Find the surface integral
+                    \[
+                        \iint_Sy\,dS,
+                    \]
+                    where $S$ is the surface of equation $z=x+y^2$, with $0\leq x\leq 1$
+                    and $0\leq y\leq 2$.
+                    <div style="display: flex; justify-content: center; width: 100%;">
+                        <div class="image-container" style="width: 30%; padding-top: 2%;">
+                            <img src="Pictures/parametric-graph.png" alt="A parametric surface">
+                        </div>
+                    </div>
+                </div>
+                <details>
+                    <summary>Solution.</summary>
+                    <p>
+                        A parametrization of $S$ is
+                        \[
+                        \bf{r}(u,v)=
+                        \big\langle
+                        u,v,u+v^2
+                        \big\rangle,
+                        \qquad
+                        (u,v)\in[0,1]\times[0,2].
+                        \]
+                    </p>
+                    <p>
+                        The partial derivatives of $\bf{r}$ are
+                        \[
+                        \bf{r}_u
+                        =
+                        \langle
+                        1,0,1
+                        \rangle,
+                        \qquad
+                        \bf{r}_v
+                        =
+                        \langle
+                        0,1,2v
+                        \rangle,
+                        \]
+                        so their cross product is
+                        $\bf{r}_u\times\bf{r}_v=
+                        \langle
+                        -1,-2v,1
+                        \rangle
+                        $.
+                        Therefore, $\lvert\bf{r}_u\times\bf{r}_v\rvert=\sqrt{2+4v^2}$.
+                    </p>
+                    <p>
+                        In conclusion,
+                        \[
+                            \iint_Sy\,dS
+                            =
+                            \int_0^1\int_0^24\sqrt{2+4v^2}\,dv\,du
+                            =
+                            \int_0^24\sqrt{2+4v^2}\,dv
+                            =
+                            \frac{1}{8}\int_2^{18}\sqrt{t}\,dt
+                            =
+                            \frac{13\sqrt{2}}{3},
+                        \]
+                        where we have used the substitution $t=2+4v^2$.
+                    </p>
+                </details>
+            </section>
+            <section id="orientation">
+                <h2>Oriented Surfaces</h2>
+                <p>
+                    Recall that in order to compute line integrals of vector fields,
+                    we needed to take into account the orientation of the curves over
+                    which we are integrating.
+                    We will also need to give a notion of orientation of a surface
+                    before being able to integrate vector fields along it.
+                </p>
+                <p>
+                    Intuitively, an <em>orientable</em> surface $S$ is a surface that has
+                    two sides.
+                    Formally, this is equivalent to the existence of a continuous vector
+                    field that is perpendicular to $S$.
+                </p>
+                <div class="definition-box">
+                    Let $S$ be a surface in $\RR^3$.
+                    We say that $S$ is <b>orientable</b> if there exists a continuous
+                    vector field $\bf{n}\colon S\to\RR^3$ that satisfies two conditions:
+                    <ul>
+                        <li>
+                            For each $p\in S$, $\bf{n}(p)$ is perpendicular to $S$.
+                        </li>
+                        <li>
+                            The length of $\bf{n}$ is $\lvert\bf{n}\rvert=1$.
+                        </li>
+                    </ul>
+                    In addition, we say that $\bf{n}$ gives an <b>orientation</b> on $S$.
+                    Once we choose an orientation $\bf{n}$ on $S$, we say that $S$
+                    is <b>oriented</b>.
+                </div>
+                <p>
+                    For the purposes of this course, we will always work with orientable surfaces.
+                    However, the archetypical example of a nonorientable surface is the
+                    <em>Möbius strip</em>, given in the picture below.
+                </p>
+                <div style="display: flex; justify-content: center; width: 100%;">
+                    <div class="image-container" style="width: 30%; padding-top: 2%;">
+                        <img src="Pictures/mobius.png" alt="The Möbius strip">
+                    </div>
+                </div>
+                <p>
+                    If $S$ is a smooth surface that is covered by the parametrization $\bf{r}(u,v)$,
+                    then there is a simple way to produce an orientation on $S$.
+                    Recall that the vector field $\bf{r}_u\times\bf{r}_v$ is perpendicular to $S$,
+                    and hence the vector field
+                    \[
+                    \bf{n}
+                    =
+                    \frac{\bf{r}_u\times\bf{r}_v}{\lvert\bf{r}_u\times\bf{r}_v\rvert}.
+                    \]
+                    is a unit normal field on $S$.
+                    Alternatively, we could also choose $-\bf{n}$, which would give us the
+                    opposite orientation of the one induced by $\bf{n}$.
+                </p>
+                <div class="example-box">
+                    Let $S$ be the sphere of radius $R$ centered at the origin.
+                    Recall that a parametrization of $S$ is
+                    \[
+                    \bf{r}(\theta,\phi)=
+                    \langle
+                    R\sin\phi\cos\theta,R\sin\phi\sin\theta,R\cos\phi
+                    \rangle.
+                    \]
+                    It is not hard to show that
+                    \[
+                    \bf{n}
+                    =
+                    \frac{\bf{r}_\theta\times\bf{r}_\phi}{\lvert\bf{r}_\theta\times\bf{r}_\phi\rvert}
+                    =
+                    \langle
+                    -\sin\phi\cos\theta,-\sin\phi\sin\theta,-\cos\phi
+                    \rangle
+                    =
+                    -\frac{1}{R}\bf{r}(\theta,\phi),
+                    \]
+                    which is precisely the unit vector in the opposite direction of the
+                    position vector $\bf{r}(\theta,\phi)$.
+                    Moreover, $-\bf{n}$ follows the same direction as the position vector.
+                    Here we have the vectors $\bf{n}$ and $-\bf{n}$ represented in the sphere.
+                    Note that the former points inward whereas the latter points outward.
+                </div>
+                <div class="columns images-with-caption">
+                    <div>
+                        <div class="image-container">
+                            <img src="Pictures/inner-normal.png" alt="A sphere with its inner normal field">
+                        </div>
+                        <p class="center">
+                            $\bf{n}$
+                        </p>
+                    </div>
+                    <div>
+                        <div class="image-container">
+                            <img src="Pictures/outer-normal.png" alt="A sphere with its outer normal field">
+                        </div>
+                        <p class="center">
+                            $-\bf{n}$
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section id="vector-fields">
+                <h2>Surface Integrals of Vector Fields</h2>
+                <p>
+                    We can now discuss the meaning of integrating a vector field along a surface.
+                </p>
+                <div class="definition-box">
+                    Let $S$ be an oriented surface whose orientation is induced by the unit
+                    normal field $\bf{n}$.
+                    If $\bf{F}$ is a continuous vector field on $S$,
+                    we define the <b>surface integral</b> of $\bf{F}$ on $S$ as
+                    \[
+                    \iint_S\bf{F}\,\cdot\, dS
+                    \iint_S\bf{F}\cdot\bf{n}\, dS.
+                    \]
+                    We also say that the above surface integral is the <b>flux</b>
+                    of $\bf{F}$ across $S$.
+                </div>
+            </section>
+        </main>
+    </body>
+    <script src="code.js"></script>
+    <script src="jax.js"></script>
+</html> 
